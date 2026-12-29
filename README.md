@@ -55,7 +55,7 @@
 
 It is built for teachers, students, engineers, architects, presenters and planners. You get true-to-scale geometry instruments with edge snapping, 18 kinds of graph paper, real paper sizes from A6 to Tabloid, 46 kinds of chart and a 412-picture art library, interactive tables, automatic flowcharts and mind maps, multi-page documents, import of PDF / Word / Excel / PowerPoint files, and clean PDF or image export.
 
-KryloCanvas needs **no build step and no installation**, and your drawings and files stay on your device. It is also available as an **Android app** (Android 7 and above). It runs in any modern browser on desktops, laptops, tablets, phones and interactive flat panels. It also looks after memory carefully through lazy page loading, canvas virtualization and adaptive pixel ratios.
+KryloCanvas needs **no build step and no installation**, and your drawings and files stay on your device. It is also available as an **Android app** for Android 7 (Nougat) up to the latest version. It runs in any modern browser on desktops, laptops, tablets, phones and interactive flat panels. It also looks after memory carefully through lazy page loading, canvas virtualization and adaptive pixel ratios.
 
 ---
 
@@ -69,10 +69,10 @@ KryloCanvas needs **no build step and no installation**, and your drawings and f
 * **Built-in Calculator**: Basic, Scientific and Conversion modes, with Casio-style exponent output for very large values, no digit limit with exact whole-number and decimal arithmetic, a History panel, a big-number engine for values such as `1000!` and `2^10000`, memory keys, Norm / Sci / Eng / Fix display modes, fraction and degree-minute-second views, statistics, 600+ units in 55 groups and a live **currency converter**.
 * **20 measurement units**: Metric, imperial / US, nautical and typographic units, each drawn to true scale on the ruler, set squares and compass, chosen from grouped dropdowns.
 * **250-design doodle library** around the pages, and **labelled buttons** in every toolbar and dialog.
-* **+ Generate**: Describe a picture, diagram, map, science symbol or chart, and Google Gemini draws it as a sharp vector image. **Change it** improves the drawing.
+* **+ Generate**: Describe a picture, diagram, map, science symbol or chart, and KryloAI (Powered by Google Gemini) draws it as a sharp vector image. **Change it** improves the drawing.
 * **Crop anything**: Pictures, charts, graphics, elements, symbols, shapes, drawings, memos and text, with 8 handles, Guided or Free movement, and nothing lost.
 * **Updates over the internet**: The Android app takes new versions from the website by itself, without installing again.
-* **AI help (optional)**: Google Gemini can suggest a picture, a chart or a fix for a file that will not open. One switch turns it on or off everywhere.
+* **AI help (optional)**: KryloAI (Powered by Google Gemini) can suggest a picture, a chart or a fix for a file that will not open. One switch turns it on or off everywhere.
 * **Laser pointer in any colour**: 8 colours, a multicolour trail, or your own colour from the wheel.
 * **Light Mode (Day Mode) and Dark Mode (Night Mode)**: a View Transitions based theme change with a single confirmation toast.
 * **Per-letter text styling**: Select any part of a text box with touch or mouse, drag two side handles across lines, and change only that part, including a custom highlight.
@@ -92,8 +92,8 @@ KryloCanvas needs **no build step and no installation**, and your drawings and f
 | :--- | :--- |
 | **Boards** | Two buttons beside the logo: **Page by Page** and **Seamless**, an endless board with a side zoom bar (2% to 6400%, with magnifying-glass buttons that change it by 5%), pinch, scroll and pan. PDF, Word, Excel, PowerPoint and image pages open on it side by side, and your Page by Page sheets can be copied onto it. It exports as a PDF divided into pages, one large PDF page, or an image of the whole board or the current view. |
 | **Welcome screen** | It appears on both boards until **Let's go** is tapped once. |
-| **Android app** | Version 1.0 for Android 7 and above, linked at the end of the Instructions page. It works offline, except for links, currency rates and AI help. |
-| **AI help** | Optional Google Gemini suggestions in the Import menu, Charts, Art and Currency, with one on / off switch. |
+| **Android app** | Version 1.0 for Android 7 (Nougat) up to the latest version, linked at the end of the Instructions page. It works offline, except for links, currency rates and AI help. |
+| **AI help** | Optional KryloAI (Powered by Google Gemini) suggestions in the Import menu, Charts, Art and Currency, with one on / off switch. |
 | **Currency** | Live conversion between currencies with search, a last-updated time and the source. Sentences such as `50 dollars in rupees` work too. |
 | **Laser** | 8 colours, a multicolour trail and a custom colour wheel, in a window that follows Light and Dark Mode. **Done** closes the window and the laser stays on. The last colour is remembered. |
 | **Closing windows** | Tap an empty area outside a window to close it. The Calculator and minimised windows stay open while you work, and typed text is saved. |
@@ -286,7 +286,7 @@ Locked layers are always skipped by the erasers.
 
 **Charts**: Column, Bar, Stacked, 100 %, Line, Area, Pie, Doughnut, Scatter, Radar, Stacked bar, Stacked area, Bubble, Box and whisker, Histogram, Waterfall, Funnel, Heat map, Treemap, Combo, 100 % bar, Smooth line, Step line, Lollipop, Dot plot, Range, Dumbbell, Slope, Two-sided, Pareto, Candlestick, Error bars, Best-fit line, Ogive, Frequency polygon, Stem and leaf, Polar area, Radial bar, Half doughnut, Gauge, Waffle, Pyramid, Bullet, Gantt, Mosaic and Venn.
 * Type or paste data, or load **CSV / Excel**. The parser handles thousands separators, percentages, (negatives), byte-order marks and empty columns, and leaves out columns such as phone or roll numbers.
-* **AI help**: describe the chart you want, and Gemini explains a data problem or suggests a type. Only the headings and the first few rows are sent, with names and long numbers hidden.
+* **AI help**: describe the chart you want, and KryloAI (Powered by Google Gemini) explains a data problem or suggests a type. Only the headings and the first few rows are sent, with names and long numbers hidden.
 * Legend, data labels and axis titles.
 * Palettes (Krylo violet, Office, Ocean, Sunset and more) and per-series **custom colours** through the Krylo colour wheel.
 * Select a chart later to edit its data.
@@ -304,7 +304,7 @@ Locked layers are always skipped by the erasers.
 **Art library (412 pictures)**:
 * **Groups**: Weather & nature, Space, Celebration, Science & learning, Home & tools, Vehicles & travel, Animals, Food & fruits, People, Places & buildings, and Sports & music.
 * **Search**: Works with different spellings, joined or separate words and common Hindi words, for example `air plane`, `aeroplane` or `haathi`.
-* **AI help**: When the search finds nothing, Gemini can suggest the closest pictures in the library.
+* **AI help**: When the search finds nothing, KryloAI (Powered by Google Gemini) can suggest the closest pictures in the library.
 * Every picture is a vector object that can be resized, flipped and duplicated.
 
 ### 4.11 Flowcharts, Process Trees & Mind Mapping
@@ -365,7 +365,7 @@ Locked layers are always skipped by the erasers.
 * **PowerPoint (.pptx)**: Slides with charts, preset shapes, pictures, backgrounds, strike-through, highlight and typefaces.
 * **Import orientation**: Auto, Portrait or Landscape.
 * **Seamless board**: Imported pages land side by side, up to 60 at a time, and start locked.
-* **AI help**: If a file will not open, a window explains the likely reason and what to do. Gemini receives only the kind of file, its size and the error message, never the file.
+* **AI help**: If a file will not open, a window explains the likely reason and what to do. KryloAI (Powered by Google Gemini) receives only the kind of file, its size and the error message, never the file.
 
 ### 4.16 Export, Watermark & Lossless State
 
@@ -488,7 +488,7 @@ The calculator's Conversion mode has 600+ units in 55 groups, live currency conv
 | Indian land area | Bigha, katha, chhatak, decimal (West Bengal) |
 
 * The unit lists are category-specific. The converter supports entering a value in either direction, swapping the source and destination, copying the result, and displaying the converted value in all available units for the selected category.
-* **Currency** needs the internet. Rates come from ExchangeRate-API, then the open Currency API, then Frankfurter (European Central Bank) if one is not reachable. The last-updated time and source are always shown. Rates never come from Gemini, and banks and payment apps add their own charges.
+* **Currency** needs the internet. Rates come about every hour from Open Exchange Rates through `api/rates.js`. If it is not set up or not reachable, the app uses ExchangeRate-API, then the open Currency API, then Frankfurter (European Central Bank), which change once a day. Hourly rates are usually 1 to 2 hours old at most, so a small difference from Google or a bank is normal. The last-updated time and a live clock are shown in GMT, with the viewer's own local time and its difference from GMT in brackets (IST in India). The source is always shown. Rates never come from KryloAI, and banks and payment apps add their own charges.
 * **Base conversion** supports integer values in bases 2 through 36, including binary, octal, decimal and hexadecimal. It uses exact whole-number conversion and accepts arbitrarily large integer values; fractional values are not supported in this mode.
 * The calculator also accepts keyboard input in Basic mode: digits, decimal point, `+`, `-`, `*`, `/`, Enter or `=`, Backspace, Escape, Delete and `%`.
 
@@ -541,8 +541,9 @@ These are browser-local preferences, not a cloud account or a synchronised proje
 * The core canvas is powered by Fabric.js 5.3.1. Document libraries are loaded on demand when their corresponding import or export workflows are used, rather than all being downloaded at initial page load.
 * The application uses modern browser capabilities where available, including Pointer Events, `devicePixelRatio`, `navigator.deviceMemory`, the Screen Wake Lock API, View Transitions, `DecompressionStream`, the Web Audio API and the Clipboard API. Some are optional and have fallbacks or are skipped when unsupported.
 * For the most reliable experience, use an up-to-date version of Chrome, Edge, Firefox or Safari. Browser permissions and security policies can affect clipboard access, wake lock and some file operations. A local static server (see below) is a useful alternative if opening the file directly causes browser restrictions.
-* The app is client-side: the supplied HTML contains the interface and application logic, and file import/export is handled in the browser. There is no account or sync service. The only server code is the small optional helper `api/gemini.js`.
-* **AI help setup**: Add your Gemini API key in Vercel under Settings > Environment Variables as `GEMINI_API_KEY`, then redeploy. Never write the key in any file of this repository. Without a key everything else still works. The helper runs for up to 60 seconds, because drawing a graphic takes longer.
+* The app is client-side: the supplied HTML contains the interface and application logic, and file import/export is handled in the browser. There is no account or sync service. The only server code is two small optional helpers, `api/gemini.js` and `api/rates.js`.
+* **AI help setup**: Add your Google Gemini API key in Vercel under Settings > Environment Variables as `GEMINI_API_KEY`, then redeploy. Never write the key in any file of this repository. Without a key everything else still works. The helper runs for up to 60 seconds, because drawing a graphic takes longer. For drawing it asks for Google's newest Flash model first (`gemini-flash-latest`), then Gemini 3.8 Flash, then Gemini 3.5 Flash-Lite. The free daily allowance belongs to the key and is shared by all users.
+* **Hourly currency rates setup**: Add a free Open Exchange Rates App ID in Vercel as `RATES_KEY`, then redeploy. All visitors share one saved copy, refreshed after about 75 minutes, to stay inside the free monthly limit.
 * **Publishing an update**: Raise the number in `<meta name="kc-build">` in `index.html` and upload the website files. The website changes at once, and installed Android apps pick it up when they are online. The app checks the file, and returns to its built-in version if a new one does not start. GitHub also builds a new `KryloCanvas.apk` with the same website version each time `index.html` changes, so new people always download the latest one. Only changes to the Android part itself need a new project zip and an install over the old app.
 * **Offline use**: After the site has been opened once, `sw.js` keeps it available offline. Currency rates and AI help always need the internet.
 
@@ -560,6 +561,7 @@ KryloCanvas is a **single, self-contained `index.html` file**. The other files i
 | `KryloCanvas-Instruction-Guide.pdf` | The instruction guide |
 | `KryloCanvas.apk` | The Android app |
 | `api/gemini.js` | The optional AI help |
+| `api/rates.js` | Hourly currency rates |
 | `KryloCanvas-Android-Project.zip` | The Android app project |
 | `.github/workflows/build.yml` | Builds the Android app when the website or its project changes, and puts the new `KryloCanvas.apk` here |
 | `.vercelignore` | Keeps the Android project off the website |
