@@ -1,0 +1,81 @@
+name: Build KryloCanvas
+on:
+  push:
+    paths: ['KryloCanvas-Android-Project.zip', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: unzip -q KryloCanvas-Android-Project.zip -d app && bash app/build.sh
+        env:
+          KEY_B64: ${{ secrets.KEY_B64 }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: apk
+          path: app/out
+  website:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: apk
+          path: /tmp/apk
+      - run: |
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          cp /tmp/apk/KryloCanvas.apk KryloCanvas.apk
+          git add KryloCanvas.apk
+          git diff --cached --quiet && exit 0
+          git commit -m "Update KryloCanvas.apk"
+          for n in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
+  test:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: '24', target: default }
+          - { api: '30', target: default }
+          - { api: '35', target: google_apis }
+          - { api: '37.0', target: google_apis_ps16k }
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: apk
+          path: apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          script: bash apk/test.sh ${{ matrix.api }}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: result-${{ matrix.api }}
+          path: result
+  release:
+    needs: [build, test]
+    if: ${{ always() && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v7
+      - run: bash apk/release.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.run_number }}
