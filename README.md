@@ -95,7 +95,8 @@ KryloCanvas needs **no build step and no installation**, and your drawings and f
 | **Android app** | Version 1.0 for Android 7 and above, linked at the end of the Instructions page. It works offline, except for links, currency rates and AI help. |
 | **AI help** | Optional Google Gemini suggestions in the Import menu, Charts, Art and Currency, with one on / off switch. |
 | **Currency** | Live conversion between currencies with search, a last-updated time and the source. Sentences such as `50 dollars in rupees` work too. |
-| **Laser** | 8 colours, a multicolour trail and a custom colour wheel. The last colour is remembered. |
+| **Laser** | 8 colours, a multicolour trail and a custom colour wheel, in a window that follows Light and Dark Mode. **Done** closes the window and the laser stays on. The last colour is remembered. |
+| **Closing windows** | Tap an empty area outside a window to close it. The Calculator and minimised windows stay open while you work, and typed text is saved. |
 | **Sizes** | Much higher limits: thickness 1 to 200 px, erasers up to 600 px, shapes up to 5000 px, text 4 to 2000 px. Plus and minus buttons change a value by 1. |
 | **Page zoom** | 20% to 1600% in the Preview tool, in steps of 5%. |
 | **Add Page** | A green button beside every page adds a page right after it with the same paper, style and theme. |
@@ -542,7 +543,7 @@ These are browser-local preferences, not a cloud account or a synchronised proje
 * For the most reliable experience, use an up-to-date version of Chrome, Edge, Firefox or Safari. Browser permissions and security policies can affect clipboard access, wake lock and some file operations. A local static server (see below) is a useful alternative if opening the file directly causes browser restrictions.
 * The app is client-side: the supplied HTML contains the interface and application logic, and file import/export is handled in the browser. There is no account or sync service. The only server code is the small optional helper `api/gemini.js`.
 * **AI help setup**: Add your Gemini API key in Vercel under Settings > Environment Variables as `GEMINI_API_KEY`, then redeploy. Never write the key in any file of this repository. Without a key everything else still works. The helper runs for up to 60 seconds, because drawing a graphic takes longer.
-* **Publishing an update**: Raise the number in `<meta name="kc-build">` in `index.html` and upload the website files. The website changes at once, and installed Android apps pick it up when they are online. The app checks the file, and returns to its built-in version if a new one does not start. Only changes to the Android part itself need a new `KryloCanvas.apk`: upload the new project zip, GitHub builds it, and it installs over the old one.
+* **Publishing an update**: Raise the number in `<meta name="kc-build">` in `index.html` and upload the website files. The website changes at once, and installed Android apps pick it up when they are online. The app checks the file, and returns to its built-in version if a new one does not start. GitHub also builds a new `KryloCanvas.apk` with the same website version each time `index.html` changes, so new people always download the latest one. Only changes to the Android part itself need a new project zip and an install over the old app.
 * **Offline use**: After the site has been opened once, `sw.js` keeps it available offline. Currency rates and AI help always need the internet.
 
 ---
@@ -560,7 +561,7 @@ KryloCanvas is a **single, self-contained `index.html` file**. The other files i
 | `KryloCanvas.apk` | The Android app |
 | `api/gemini.js` | The optional AI help |
 | `KryloCanvas-Android-Project.zip` | The Android app project |
-| `.github/workflows/build.yml` | Builds the Android app when its project changes, and puts the new `KryloCanvas.apk` here |
+| `.github/workflows/build.yml` | Builds the Android app when the website or its project changes, and puts the new `KryloCanvas.apk` here |
 | `.vercelignore` | Keeps the Android project off the website |
 | `vercel.json` | Download and update settings for Vercel |
 
@@ -592,7 +593,7 @@ On the welcome screen, tap **Let's go**. Then pick a theme, page style and paper
 | **Preview** | Zoom | Pinch / `Ctrl + Mouse Wheel` |
 | **Seamless** | Zoom | Pinch / `Ctrl + Mouse Wheel` / side slider |
 | **Seamless** | Move around | Two fingers / scroll / `Space` + drag |
-| **Laser** | Choose a colour | Tap **Laser**, then a colour in the bar; `Esc` or **Done** to stop |
+| **Laser** | Choose a colour | Tap **Laser**, then a colour; **Done** keeps the laser on, any other tool or `Esc` stops it |
 | **Preview** | Pan | One-finger drag / left-click drag |
 | **Text** | New text | Tap a page with the Text tool |
 | **Text** | Edit text | Tap the text (Text tool) or double-click it (Select tool) |
