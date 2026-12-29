@@ -1,16 +1,37 @@
 name: Build KryloCanvas
 on:
   push:
-    paths: ['KryloCanvas-Android-Project.zip', '.github/workflows/build.yml']
+    paths: ['index.html', 'KryloCanvas-Android-Project.zip', '.github/workflows/build.yml']
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: krylocanvas-build
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - run: unzip -q KryloCanvas-Android-Project.zip -d app && bash app/build.sh
+      - run: |
+          unzip -q KryloCanvas-Android-Project.zip -d app
+          python3 - <<'PY'
+          import re
+          read = lambda f: open(f, encoding='utf-8', newline='').read()
+          page, native, script = read('index.html').replace('\r\n', '\n'), read('app/assets/www/native.js'), read('app/build.sh')
+          num = lambda name: int(re.search('name="' + name + '" content="([0-9]+)"', page).group(1))
+          code = int(re.search('--version-code ([0-9]+)', script).group(1))
+          build = max(code, num('kc-build'))
+          if num('kc-native') > code:
+              raise SystemExit('::error::Upload the new KryloCanvas-Android-Project.zip as well, then run this again.')
+          start = page.index("    <script>\n    if ('serviceWorker' in navigator")
+          end = page.index('</script>', start) + 9
+          page = page[:start] + '    <script>\n' + native + '    </script>' + page[end:]
+          open('app/assets/www/index.html', 'w', encoding='utf-8', newline='').write(page)
+          open('app/build.sh', 'w', encoding='utf-8', newline='').write(script.replace('--version-code %d' % code, '--version-code %d' % build))
+          print('Website version in this APK:', build)
+          PY
+          bash app/build.sh
         env:
           KEY_B64: ${{ secrets.KEY_B64 }}
           KEY_PASS: ${{ secrets.KEY_PASS }}
