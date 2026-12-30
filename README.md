@@ -72,7 +72,7 @@ KryloCanvas needs **no build step and no installation**, and your drawings and f
 * **+ Generate**: Describe a picture, diagram, map, science symbol or chart, and KryloAI (Powered by Google Gemini) draws it as a sharp vector image. **Change it** improves the drawing.
 * **Crop anything**: Pictures, charts, graphics, elements, symbols, shapes, drawings, memos and text, with 8 handles, Guided or Free movement, and nothing lost.
 * **Updates over the internet**: The Android app takes new versions from the website by itself, without installing again.
-* **AI help (optional)**: KryloAI (Powered by Google Gemini) can suggest a picture, a chart or a fix for a file that will not open. One switch turns it on or off everywhere.
+* **AI help (optional)**: KryloAI (Powered by Google Gemini) can make a flowchart from any text, draw a graphic, or suggest a picture, a chart or a fix for a file that will not open. One switch turns it on or off everywhere.
 * **Laser pointer in any colour**: 8 colours, a multicolour trail, or your own colour from the wheel.
 * **Light Mode (Day Mode) and Dark Mode (Night Mode)**: a View Transitions based theme change with a single confirmation toast.
 * **Per-letter text styling**: Select any part of a text box with touch or mouse, drag two side handles across lines, and change only that part, including a custom highlight.
@@ -90,10 +90,13 @@ KryloCanvas needs **no build step and no installation**, and your drawings and f
 
 | Area | Change |
 | :--- | :--- |
-| **Boards** | Two buttons beside the logo: **Page by Page** and **Seamless**, an endless board with a side zoom bar (2% to 6400%, with magnifying-glass buttons that change it by 5%), pinch, scroll and pan. PDF, Word, Excel, PowerPoint and image pages open on it side by side, and your Page by Page sheets can be copied onto it. It exports as a PDF divided into pages, one large PDF page, or an image of the whole board or the current view. |
+| **Boards** | Two buttons beside the logo: **Page by Page** and **Seamless**, an endless board with a movable zoom circle that opens into a zoom bar when tapped (2% to 6400%, with magnifying-glass buttons that change it by 5%), pinch, scroll and pan. PDF, Word, Excel, PowerPoint and image pages open on it side by side, and your Page by Page sheets can be copied onto it. It exports as a PDF divided into pages, one large PDF page, or an image of the whole board or the current view. |
 | **Welcome screen** | It appears on both boards until **Let's go** is tapped once. |
 | **Android app** | Version 1.0 for Android 7 (Nougat) up to the latest version, linked at the end of the Instructions page. It works offline, except for links, currency rates and AI help. |
-| **AI help** | Optional KryloAI (Powered by Google Gemini) suggestions in the Import menu, Charts, Art and Currency, with one on / off switch. |
+| **Auto-save** | The canvas saves itself on the device every few seconds. When the Android app starts again, a card offers **Open your last saved canvas?** (already exported as a PDF) or **Open your last unsaved canvas?** (not exported, or changed since), and the last 3 canvases are under **Import as > Auto-saved canvases**, with an on / off switch. |
+| **Open a canvas** | A PDF exported with **Keep it editable** opens again with its layers, text, charts, tables, flowcharts and imported pages, on any device. |
+| **Save to a folder** | Exports go to Downloads (or the KryloCanvas folder inside Download on Android), or to a folder you choose once. It is remembered until you change it, where the browser supports it. |
+| **AI help** | Optional KryloAI (Powered by Google Gemini) help in the Import menu, Charts, Art, Flowcharts and Currency, in any language, with one on / off switch and no length limit set by KryloCanvas. |
 | **Currency** | Live conversion between currencies with search, a last-updated time and the source. Sentences such as `50 dollars in rupees` work too. |
 | **Laser** | 8 colours, a multicolour trail and a custom colour wheel, in a window that follows Light and Dark Mode. **Done** closes the window and the laser stays on. The last colour is remembered. |
 | **Closing windows** | Tap an empty area outside a window to close it. The Calculator and minimised windows stay open while you work, and typed text is saved. |
@@ -312,7 +315,8 @@ Locked layers are always skipped by the erasers.
 * **Purple connection dots**: Tap a dot on a selected block to add a connected block. Drag it onto another block to connect the two.
 * **Right-angle arrows**: Arrows turn at square corners and look for a way around other blocks. Straight and curved arrows remain available.
 * **Labels, ends and reconnecting**: Type a label on any arrow, choose the start and end marks separately, and drag either end to another block.
-* **Text to Flowchart**: Type one link on each line, such as `A -> B : Yes`. Mermaid flowchart text is accepted too.
+* **Text to Flowchart with KryloAI**: Write steps, a story, notes, code or only a topic, in any language. KryloAI (Powered by Google Gemini) returns drawing commands (blocks, shapes, colours, arrows, labels, direction) and KryloCanvas draws them as editable blocks. **Change it** edits the last one.
+* **Create from Text (no AI)**: Works offline. Type one link on each line, such as `A -> B : Yes`, or plain lines that are joined in order. Mermaid flowchart text is accepted too.
 * **Fill and look**: Solid, hatch, cross-hatch or outline fills, with a neat, hand-drawn or rough look.
 * **Align, space evenly and connect in order** for several blocks.
 * **Keys**: Ctrl + arrow adds a block, Alt + arrow moves between blocks, Enter renames, Delete removes.
@@ -376,7 +380,8 @@ Locked layers are always skipped by the erasers.
   * The **clean** option adds nothing ("free for a limited time").
   * Live previews show both choices.
 * **Custom export name**: Spaces become underscores.
-* **Lossless state (`KCWB1`)**: The whiteboard session is embedded in exported PDFs and restored, fully editable, on re-import.
+* **Lossless state (`KCWB2`, earlier `KCWB1`)**: With **Keep it editable** on, the whiteboard session is embedded in the exported PDF and comes back, fully editable, through **Import as > Open a canvas**.
+* **Save to**: Downloads, or a folder you choose where the browser supports it. The Android app uses the KryloCanvas folder inside Download, or any folder you choose, such as a new KryloCanvas folder in the internal storage. The chosen folder stays until you tap **Change folder**.
 
 ### 4.17 Performance, Memory & Audio
 
@@ -503,21 +508,30 @@ KryloCanvas stores a small set of interface and workflow preferences in browser 
 | Export watermark choice | `kcWatermark` | Remembers whether watermarking is enabled for export. |
 | Import orientation | `kcImportOrient` | Remembers Auto, Portrait or Landscape for supported document imports. |
 | AI help | `kcAI` | Remembers whether AI help is on or off. |
-| AI use today | `kcGem` | Counts today's AI requests on this device (60 suggestions and 60 graphics a day). |
+| AI use today | `kcGem` | Counts today's AI requests on this device (60 suggestions, and 60 graphics and flowcharts a day). |
+| Auto-save | `kcAuto` | Remembers whether auto-save is on or off. |
+| Editable PDF | `kcKeepEdit` | Remembers the **Keep it editable** choice. |
+| Save to | `kcDest` | Remembers Downloads or Choose a folder. |
+| Zoom circle | `kcZoomAt` | Remembers where the zoom circle was left on the Seamless board. |
 | Laser colour | `kcLaser` | Remembers the last laser colour and the custom colour. |
 | Currency pair | `kcMoneyPair` | Remembers the last two currencies. |
 
 These are browser-local preferences, not a cloud account or a synchronised project library. Clearing site data or using another browser/device can remove or reset them.
 
+**Auto-save**
+
+* The canvas is stored in the browser's IndexedDB (`kryloAuto`) on the device, only when something has changed. The last 3 canvases are kept. Nothing is sent to a server.
+* Clearing site data, private browsing or uninstalling the app removes them. If the storage is full, auto-save stops and a message asks you to export a PDF.
+
 **Portable editable PDF state**
 
-* PDF export can attach a `KCWB1` serialized whiteboard payload to the PDF metadata. When a compatible PDF is re-imported, the application checks for this payload and attempts to restore the editable whiteboard pages.
-* The current implementation embeds this metadata payload only when its encoded size is below 250,000 characters. If the session data exceeds that limit, the PDF can still be exported, but the embedded editable-session restoration data is not added.
+* With **Keep it editable** on, PDF export adds a compressed `KCWB2` copy of the canvas inside the PDF, with its pictures and imported files. **Open a canvas** (or a normal PDF import) finds it and restores the editable pages. PDFs from older versions with a `KCWB1` payload still open.
+* The editable copy is added when the imported files on the canvas total less than 80 MB. Above that, the PDF is still exported, as pages only, and a message says so.
 * This embedded state is a convenience for transferring supported KryloCanvas sessions. It should not be treated as a replacement for keeping the original working file or as a guarantee that every third-party PDF editor will preserve the custom metadata.
 
 **Operational notes**
 
-* The welcome screen provides **Let's go** and **Reopen Workspace** entry points. The header also includes refresh and close controls; refresh reloads the page, so export important work before using browser reload or closing the tab.
+* The welcome screen provides **Let's go** and **Reopen Workspace** entry points. The header also includes refresh and close controls; refresh reloads the page, and the auto-saved canvas can be opened again afterwards. Export a PDF to keep important work for good.
 * The application uses browser memory and local rendering resources for its pages. Large imported documents and complex pages can still be limited by the device's available memory, browser limits and file size, despite the lazy-page and cache-management systems.
 * The Screen Wake Lock is requested only when supported and while the document is visible. Browsers may release it or deny the request, for example due to platform power policies.
 
